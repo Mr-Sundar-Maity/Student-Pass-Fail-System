@@ -1,0 +1,2 @@
+# Student Pass Fail System - Python Backend
+# Pure Python 3.11 standard library - no external dependencies required

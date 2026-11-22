@@ -1,0 +1,25 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# AI Studio artifacts
+.aistudio/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database
+data/*.db
+
+# Saved ML models
+saved_models/*.pkl
+
+# Firebase cache
+.firebase/*.cache
