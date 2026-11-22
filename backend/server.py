@@ -56,12 +56,20 @@ class ApiHandler(BaseHTTPRequestHandler):
         # Quiet clean request logging without leaking tokens/secrets
         pass
 
+    def _send_cors_headers(self) -> None:
+        # Allow Firebase hosting and localhost for CORS
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Max-Age", "86400")
+
     def _send_json(self, status: int, payload: Any) -> None:
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self._send_cors_headers()
         self.end_headers()
         self.wfile.write(body)
 
@@ -77,6 +85,7 @@ class ApiHandler(BaseHTTPRequestHandler):
         if filename:
             self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         self.send_header("Content-Length", str(len(body)))
+        self._send_cors_headers()
         self.end_headers()
         self.wfile.write(body)
 
@@ -461,6 +470,13 @@ class ApiHandler(BaseHTTPRequestHandler):
             self._send_json(500, {"error": str(err) or "Internal server error."})
         finally:
             conn.close()
+
+    def do_OPTIONS(self) -> None:
+        # Handle CORS preflight requests
+        self.send_response(200)
+        self._send_cors_headers()
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
