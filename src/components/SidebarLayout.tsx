@@ -56,7 +56,7 @@ function getNavForRole(role: UserRole): NavItem[] {
       { id: 'bulk_prediction', label: 'Bulk Prediction', icon: <FileSpreadsheet className="w-4 h-4" /> },
       { id: 'semester_assessment', label: 'Semester Assessment', icon: <BarChart3 className="w-4 h-4" /> },
       { id: 'datasets', label: 'Dataset Management', icon: <Database className="w-4 h-4" /> },
-      { id: 'models', label: 'Model Management', icon: <Cpu className="w-4 h-4" /> },
+      // { id: 'models', label: 'Model Management', icon: <Cpu className="w-4 h-4" /> },
       { id: 'history_reports', label: 'Analytics & Reports', icon: <FileText className="w-4 h-4" /> },
       { id: 'settings', label: 'Settings & Rules', icon: <Settings className="w-4 h-4" /> },
     ];
