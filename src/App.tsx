@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import { AuthPortal } from './components/AuthPortal';
 import { EASE_SETTLE } from './components/MotionPrimitives';
@@ -12,13 +12,38 @@ import { AdminEntitiesView } from './components/views/AdminEntitiesView';
 import { DatasetModelsView } from './components/views/DatasetModelsView';
 import { HistoryReportsView } from './components/views/HistoryReportsView';
 import { SettingsRulesView } from './components/views/SettingsRulesView';
-import { setAuthToken } from './utils/api';
+import { setAuthToken, getAuthToken, apiFetch } from './utils/api';
 import type { AuthUser } from './lib/types';
 
 export default function App() {
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [isRestoring, setIsRestoring] = useState(true);
   const [activeSection, setActiveSection] = useState<NavSectionId>('dashboard');
   const [selectedStudentId, setSelectedStudentId] = useState<number | undefined>(undefined);
+
+  useEffect(() => {
+    let active = true;
+    const token = getAuthToken();
+    if (!token) {
+      setIsRestoring(false);
+      return;
+    }
+    apiFetch<{ user: AuthUser }>('/api/auth/me')
+      .then((res) => {
+        if (!active) return;
+        setUser(res.user);
+      })
+      .catch(() => {
+        if (!active) return;
+        setAuthToken(null);
+      })
+      .finally(() => {
+        if (active) setIsRestoring(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function handleAuthenticated(authUser: AuthUser) {
     setUser(authUser);
@@ -53,6 +78,10 @@ export default function App() {
           onClick: () => handleNavigate('individual_prediction'),
         }
     : undefined;
+
+  if (isRestoring) {
+    return null;
+  }
 
   return (
     <MotionConfig reducedMotion="user">

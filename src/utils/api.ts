@@ -4,12 +4,35 @@ import type { PredictionRecord, SemesterAssessmentResult } from '../lib/types';
 
 let inMemoryToken: string | null = null;
 
+const STORAGE_KEY = 'pfs_session_token';
+
 export function setAuthToken(token: string | null): void {
   inMemoryToken = token;
+  if (token) {
+    try {
+      localStorage.setItem(STORAGE_KEY, token);
+    } catch {
+      // localStorage unavailable (private mode, etc.) — rely on memory only
+    }
+  } else {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+  }
 }
 
 export function getAuthToken(): string | null {
-  return inMemoryToken;
+  if (inMemoryToken) return inMemoryToken;
+  if (typeof localStorage !== 'undefined') {
+    try {
+      return localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  }
+  return null;
 }
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
