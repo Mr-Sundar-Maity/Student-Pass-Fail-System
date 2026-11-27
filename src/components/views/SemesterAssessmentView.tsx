@@ -216,7 +216,7 @@ export function SemesterAssessmentView({ user }: SemesterAssessmentViewProps) {
                     <th className="py-3 px-4">Prediction</th>
                     <th className="py-3 px-4 text-right">Fail Risk %</th>
                     <th className="py-3 px-4">Risk Tier</th>
-                    <th className="py-3 px-6">Model</th>
+                    {/* <th className="py-3 px-6">Model</th> */}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200/50">
@@ -239,9 +239,9 @@ export function SemesterAssessmentView({ user }: SemesterAssessmentViewProps) {
                       <td className="py-3 px-4">
                         <RiskStatus risk={sub.risk} />
                       </td>
-                      <td className="py-3 px-6 font-mono text-xs text-slate-500">
+                      {/* <td className="py-3 px-6 font-mono text-xs text-slate-500">
                         {sub.modelVersion ?? '—'}
-                      </td>
+                      </td> */}
                     </tr>
                   ))}
                 </tbody>
