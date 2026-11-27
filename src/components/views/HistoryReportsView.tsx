@@ -189,7 +189,7 @@ export function HistoryReportsView({ user, initialRiskFilter = 'ALL' }: HistoryR
                   <th className="py-3 px-4">Outcome</th>
                   <th className="py-3 px-4 text-right">Fail Risk %</th>
                   <th className="py-3 px-4">Risk Tier</th>
-                  <th className="py-3 px-4">Model Version</th>
+                  {/* <th className="py-3 px-4">Model Version</th> */}
                   <th className="py-3 px-6">Timestamp</th>
                 </tr>
               </thead>
@@ -213,9 +213,9 @@ export function HistoryReportsView({ user, initialRiskFilter = 'ALL' }: HistoryR
                     <td className="py-3 px-4">
                       <RiskStatus risk={item.risk} />
                     </td>
-                    <td className="py-3 px-4 text-xs font-mono text-slate-600">
+                    {/* <td className="py-3 px-4 text-xs font-mono text-slate-600">
                       {item.modelVersion}
-                    </td>
+                    </td> */}
                     <td className="py-3 px-6 text-xs text-slate-500">
                       {new Date(item.createdAt).toLocaleString()}
                     </td>
