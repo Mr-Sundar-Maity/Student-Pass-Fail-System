@@ -74,6 +74,13 @@ ${classData || "(no students saved yet)"}`;
             "AI is not configured. Add GEMINI_API_KEY in Vercel Settings -> Environment Variables, then redeploy.",
         };
       }
+      if (e instanceof Error && e.message.includes("Gemini API request failed (429)")) {
+        return {
+          ok: false as const,
+          error:
+            "Gemini is rate-limited right now. Wait a little and try again; if it continues, check this project's limits in Google AI Studio.",
+        };
+      }
       return {
         ok: false as const,
         error: "The AI could not respond. Please try again shortly.",
