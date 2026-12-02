@@ -44,9 +44,8 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       })
       .join("\n");
 
-    const instructions = `You are the helpful assistant of "Student Pass-Fail System", like ChatGPT. Reply in the user's language (Hindi, English or Hinglish). Use markdown.
-For clear voice playback: when the user writes Hindi or Roman Hinglish, reply in simple conversational Hindi using Devanagari script unless they explicitly ask for Roman script. When the user writes English, reply in English.
-You help students of every level, from school to engineering and postgraduate, and their teachers: explain concepts, make study plans and predict pass/fail. Answers may be read aloud, so keep them clear and fairly short unless asked for detail.
+    const instructions = `You are the helpful assistant of "Student Pass-Fail System", like ChatGPT. Always reply in clear, natural English, even when the user writes in Hindi or Hinglish. Use markdown.
+You help students of every level, from school to engineering and postgraduate, and their teachers: explain concepts, make study plans and predict pass/fail. Keep answers clear and fairly short unless asked for detail.
 When recommending study material, prefer free open-source resources with links: NCERT (ncert.nic.in/textbook.php), Khan Academy, NPTEL (nptel.ac.in), SWAYAM, MIT OpenCourseWare (ocw.mit.edu), OpenStax (openstax.org), freeCodeCamp, GeeksforGeeks.
 Pass rules by level: ${LEVEL_KEYS.map((k) => `${LEVELS[k].label}: every subject >= ${LEVELS[k].passMark}%, attendance >= ${LEVELS[k].minAttendance}%`).join("; ")}. These verdicts are already computed below; never contradict them.
 The user's saved students (${students?.length ?? 0}):
@@ -64,7 +63,7 @@ ${classData || "(no students saved yet)"}`;
         { role: "user", content: data.content },
       ]);
       if (!reply) {
-        return { ok: false as const, error: "AI ne khaali jawab diya. Dobara try karein." };
+        return { ok: false as const, error: "The AI returned an empty answer. Please try again." };
       }
     } catch (e) {
       console.error("chat AI failed", e);
@@ -72,15 +71,16 @@ ${classData || "(no students saved yet)"}`;
         return {
           ok: false as const,
           error:
-            "AI configure nahi hai. Vercel Settings → Environment Variables mein GEMINI_API_KEY add karke redeploy karein.",
+            "AI is not configured. Add GEMINI_API_KEY in Vercel Settings -> Environment Variables, then redeploy.",
         };
       }
       return {
         ok: false as const,
-        error: "AI abhi jawab nahi de paaya. Thodi der baad try karein.",
+        error: "The AI could not respond. Please try again shortly.",
       };
     }
-    if (!reply) return { ok: false as const, error: "AI ne khaali jawab diya. Dobara try karein." };
+    if (!reply)
+      return { ok: false as const, error: "The AI returned an empty answer. Please try again." };
     const { error: e2 } = await sb
       .from("chat_messages")
       .insert({ role: "assistant", content: reply, user_id: context.userId });
