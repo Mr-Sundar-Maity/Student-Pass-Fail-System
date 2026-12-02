@@ -3,6 +3,24 @@ type AiMessage = {
   content: string;
 };
 
+const MAX_RETRIES = 2;
+const RETRY_DELAYS_MS = [400, 1_000] as const;
+
+function retryDelay(response: Response, retryIndex: number): number {
+  const retryAfter = response.headers.get("retry-after");
+  if (retryAfter) {
+    const seconds = Number(retryAfter);
+    const retryAt = Number.isFinite(seconds)
+      ? Date.now() + seconds * 1_000
+      : Date.parse(retryAfter);
+    if (Number.isFinite(retryAt)) {
+      return Math.min(3_000, Math.max(0, retryAt - Date.now()));
+    }
+  }
+
+  return (RETRY_DELAYS_MS[retryIndex] ?? 1_000) + Math.floor(Math.random() * 200);
+}
+
 export async function generateAiText(
   messages: AiMessage[],
   options: { json?: boolean; maxTokens?: number } = {},
@@ -21,28 +39,39 @@ export async function generateAiText(
       parts: [{ text: message.content }],
     }));
 
-  const response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body: JSON.stringify({
-        systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined,
-        contents,
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: options.maxTokens ?? 2048,
-          ...(options.json ? { responseMimeType: "application/json" } : {}),
-        },
-      }),
+  const body = JSON.stringify({
+    systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined,
+    contents,
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: options.maxTokens ?? 2048,
+      ...(options.json ? { responseMimeType: "application/json" } : {}),
     },
-  );
+  });
 
-  if (!response.ok) {
-    throw new Error(`Gemini API request failed (${response.status}).`);
+  let response: Response | undefined;
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
+    response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body,
+      },
+    );
+
+    if (response.ok || response.status !== 503 || attempt === MAX_RETRIES) break;
+
+    const delay = retryDelay(response, attempt);
+    await response.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, delay));
+  }
+
+  if (!response?.ok) {
+    throw new Error(`Gemini API request failed (${response?.status ?? "no response"}).`);
   }
 
   const data = (await response.json()) as {
