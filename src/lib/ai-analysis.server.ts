@@ -1,15 +1,15 @@
 import type { Evaluation, StudentInput } from "./result-rules";
 import { LEVELS, LEVEL_KEYS } from "./result-rules";
 import type { ClassInsights, StudentInsights } from "./ai-types";
-import { generateAiText } from "./ai-gateway.server";
+import { generateAiText } from "./gemini.server";
 
 type AiResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
 function friendlyError(error: unknown): string {
   if (error instanceof Error) {
     console.error("AI analysis failed", error);
-    if (error.message.includes("LOVABLE_API_KEY")) {
-      return "The Lovable AI service is unavailable. Check the project's AI Gateway configuration.";
+    if (error.message === "GEMINI_API_KEY not set") {
+      return "AI isn't configured for this deployment. Add GEMINI_API_KEY in Vercel Project Settings → Environment Variables, then redeploy.";
     }
   }
   console.error("AI analysis failed", error);

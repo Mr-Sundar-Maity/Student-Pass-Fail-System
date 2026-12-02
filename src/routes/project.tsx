@@ -84,7 +84,7 @@ const QA: { q: string; a: React.ReactNode }[] = [
           security
         </li>
         <li>
-          <b>LLM via AI Gateway</b> — NLP: explanations, chatbot
+          <b>Gemini API</b> — explanations, study plans, and chatbot
         </li>
         <li>
           <b>Web Speech API</b> — voice input / read-aloud

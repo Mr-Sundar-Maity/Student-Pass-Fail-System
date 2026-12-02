@@ -30,7 +30,7 @@ Built with [Lovable](https://lovable.dev) and TanStack Start.
 | Framework   | TanStack Start + TanStack Router, React 19, TypeScript |
 | Styling     | Tailwind CSS v4, shadcn/ui (Radix)                     |
 | Data & auth | Supabase (Lovable Cloud), PostgreSQL with RLS          |
-| AI          | Lovable AI Gateway (`@lovable.dev/ai-gateway`)         |
+| AI          | Gemini Developer API (server-side)                     |
 | Charts      | Recharts                                               |
 | Tests       | Vitest + Testing Library                               |
 
@@ -39,7 +39,7 @@ Built with [Lovable](https://lovable.dev) and TanStack Start.
 - [Bun](https://bun.sh) 1.2+ (recommended â€” the repo ships `bun.lock`) or Node.js 20+.
 - A Supabase project connected through Lovable Cloud **for teacher features**
   (optional â€” the public pages run without it).
-- The Lovable AI Gateway is used for AI features. The pass/fail rule engine works without the AI service.
+- A Gemini API key (`GEMINI_API_KEY`) for AI features (optional; the pass/fail rule engine works without it).
 
 ## Quick start
 
@@ -76,7 +76,7 @@ schema.
 
 ### 2. AI features (study plan, class report, chatbot)
 
-AI requests use Lovable's server-side AI Gateway. Do not add a Gemini API key to browser code or a VITE_ variable.
+Set `GEMINI_API_KEY` in your server environment. For Vercel, open **Project Settings → Environment Variables**, add `GEMINI_API_KEY` for Production and Preview, then redeploy. Never add a `VITE_` prefix to this key; it must stay server-only.
 
 ## Scripts
 

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { evaluateStudent, LEVELS, LEVEL_KEYS } from "./result-rules";
 import { parseSubjects } from "./student-schema";
-import { generateAiText } from "./ai-gateway.server";
+import { generateAiText } from "./gemini.server";
 
 /** Send one message to the AI assistant; it sees the teacher's saved class and the pass/fail rules. */
 export const sendChatMessage = createServerFn({ method: "POST" })
@@ -68,6 +68,13 @@ ${classData || "(no students saved yet)"}`;
       }
     } catch (e) {
       console.error("chat AI failed", e);
+      if (e instanceof Error && e.message === "GEMINI_API_KEY not set") {
+        return {
+          ok: false as const,
+          error:
+            "AI configure nahi hai. Vercel Settings → Environment Variables mein GEMINI_API_KEY add karke redeploy karein.",
+        };
+      }
       return {
         ok: false as const,
         error: "AI abhi jawab nahi de paaya. Thodi der baad try karein.",
