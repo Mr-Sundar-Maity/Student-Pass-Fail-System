@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fde047;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#facc15;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Outer rounded square -->
+  <rect width="1024" height="1024" rx="220" fill="#1e293b" />
+  <rect x="60" y="60" width="904" height="904" rx="180" fill="url(#bgGrad)" />
+  
+  <!-- Graduation cap -->
+  <path d="M 180 180 L 512 100 L 844 180 Q 900 200 900 280 L 700 280 L 700 340 Q 700 380 650 380 L 374 380 Q 324 380 324 340 L 324 280 L 124 280 Q 124 200 180 180 Z" fill="#0f172a" />
+  <path d="M 324 380 L 324 650 Q 324 690 280 690 L 280 690" stroke="#fde047" stroke-width="24" fill="none" stroke-linecap="round" />
+  <circle cx="280" cy="690" r="20" fill="#fde047" />
+  
+  <!-- Sparkle -->
+  <path d="M 780 160 L 830 160 L 810 200 L 850 240 L 810 280 L 830 320 L 780 320 L 760 280 L 720 240 L 760 200 L 740 160 L 790 160 Z" fill="#0f172a" />
+  
+  <!-- Certificate paper -->
+  <rect x="180" y="340" width="664" height="644" rx="80" fill="#ffffff" />
+  
+  <!-- P/F text -->
+  <text x="320" y="500" font-family="Arial, sans-serif" font-weight="900" font-size="220" fill="#0f172a" text-anchor="middle">P/F</text>
+  
+  <!-- Checkbox checked -->
+  <rect x="240" y="620" width="120" height="120" rx="20" fill="#fde047" stroke="#0f172a" stroke-width="8" />
+  <path d="M 280 700 L 320 740 L 350 680" stroke="#0f172a" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Empty checkbox -->
+  <rect x="240" y="780" width="120" height="120" rx="20" fill="none" stroke="#0f172a" stroke-width="8" />
+  
+  <!-- Bar chart -->
+  <rect x="540" y="740" width="80" height="160" rx="10" fill="#fde047" />
+  <rect x="640" y="660" width="80" height="240" rx="10" fill="#fde047" />
+  <rect x="740" y="580" width="80" height="320" rx="10" fill="#fde047" />
+  
+  <!-- Text lines -->
+  <rect x="390" y="660" width="320" height="16" rx="8" fill="#94a3b8" />
+  <rect x="390" y="700" width="260" height="16" rx="8" fill="#94a3b8" />
+  <rect x="390" y="820" width="200" height="16" rx="8" fill="#94a3b8" />
+  <rect x="390" y="860" width="140" height="16" rx="8" fill="#94a3b8" />
+</svg>

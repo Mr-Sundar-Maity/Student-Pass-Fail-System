@@ -1,6 +1,0 @@
-{
-  "name": "Student Pass Fail System",
-  "description": "AI-Based Academic Performance Prediction & Analysis Platform with role-based dashboards, evaluated ML models, bulk CSV/Excel processing, semester rule aggregation, and downloadable reports.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

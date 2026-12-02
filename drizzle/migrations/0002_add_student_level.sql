@@ -1,0 +1,1 @@
+ALTER TABLE public.students ADD COLUMN level text NOT NULL DEFAULT 'school' CHECK (level IN ('school','senior','college','engineering','postgrad'));

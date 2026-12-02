@@ -1,0 +1,14 @@
+node_modules
+dist
+.output
+.vinxi
+pnpm-lock.yaml
+package-lock.json
+bun.lock
+routeTree.gen.ts
+AGENTS.md
+
+# Managed by Lovable — do not reformat generated files
+src/generated
+src/integrations/supabase
+src/integrations/lovable

@@ -1,0 +1,264 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Web fonts are loaded with a <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — "Exam Notebook"
+ * Warm graph-paper background, ink-navy type, highlighter-yellow accents,
+ * hard offset "ink" shadows, and green/coral result stamps.
+ */
+
+@theme inline {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-pass: var(--pass);
+  --color-pass-foreground: var(--pass-foreground);
+  --color-pass-soft: var(--pass-soft);
+  --color-fail: var(--fail);
+  --color-fail-foreground: var(--fail-foreground);
+  --color-fail-soft: var(--fail-soft);
+  --color-warn: var(--warn);
+  --color-warn-foreground: var(--warn-foreground);
+  --color-warn-soft: var(--warn-soft);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-ink: var(--shadow-ink);
+  --shadow-ink-sm: var(--shadow-ink-sm);
+  --shadow-ink-lg: var(--shadow-ink-lg);
+
+  --animate-stamp: stamp 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-scan: scan 2.4s ease-in-out infinite;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --paper: oklch(0.972 0.014 88);
+  --ink: oklch(0.22 0.045 262);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(0.992 0.006 90);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.992 0.006 90);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: oklch(0.985 0.008 90);
+  --secondary: oklch(0.935 0.022 88);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.935 0.018 88);
+  --muted-foreground: oklch(0.48 0.035 260);
+  --accent: oklch(0.91 0.165 102);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.6 0.2 27);
+  --destructive-foreground: oklch(0.985 0.008 90);
+  --border: oklch(0.84 0.025 85);
+  --input: oklch(0.84 0.025 85);
+  --ring: oklch(0.55 0.12 260);
+
+  --pass: oklch(0.58 0.14 156);
+  --pass-foreground: oklch(0.985 0.01 156);
+  --pass-soft: oklch(0.93 0.06 156);
+  --fail: oklch(0.61 0.2 27);
+  --fail-foreground: oklch(0.985 0.01 27);
+  --fail-soft: oklch(0.93 0.05 27);
+  --warn: oklch(0.76 0.15 70);
+  --warn-foreground: var(--ink);
+  --warn-soft: oklch(0.94 0.06 80);
+  --highlight: oklch(0.91 0.165 102);
+  --highlight-foreground: var(--ink);
+
+  --grid-line: oklch(0.22 0.045 262 / 6%);
+  --shadow-ink-sm: 2px 2px 0 0 var(--ink);
+  --shadow-ink: 4px 4px 0 0 var(--ink);
+  --shadow-ink-lg: 8px 8px 0 0 var(--ink);
+
+  --chart-1: var(--pass);
+  --chart-2: var(--fail);
+  --chart-3: var(--warn);
+  --chart-4: oklch(0.55 0.12 260);
+  --chart-5: var(--highlight);
+
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: oklch(0.985 0.008 90);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Notebook card with a hard ink shadow */
+@utility card-ink {
+  background-color: var(--color-card);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-ink);
+}
+
+/* Highlighter-marker swipe behind text */
+@utility marker {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.4em,
+    var(--color-highlight) 0.5em,
+    var(--color-highlight) calc(100% - 0.3em),
+    transparent calc(100% - 0.2em)
+  );
+  background-size: 100% 0.55em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding-inline: 0.1em;
+}
+
+/* Rubber-stamp result label */
+@utility stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 3px solid currentColor;
+  border-radius: 0.5rem;
+  padding: 0.2rem 0.8rem;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+
+/* Lined paper for long text blocks */
+@utility ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 1.95rem,
+    var(--grid-line) 1.95rem,
+    var(--grid-line) 2rem
+  );
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-6deg) scale(2.2);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-0.5deg);
+  }
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    top: 8%;
+  }
+  50% {
+    top: 88%;
+  }
+}
