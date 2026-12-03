@@ -61,8 +61,7 @@ function AuthPage() {
   }
 
   async function googleOAuth() {
-    const siteUrl = import.meta.env["VITE_SITE_URL"] || window.location.origin;
-    const redirectTo = new URL("/auth/callback", siteUrl).toString();
+    const redirectTo = new URL("/auth/callback", window.location.origin).toString();
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {

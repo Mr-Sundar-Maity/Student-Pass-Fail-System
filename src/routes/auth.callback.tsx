@@ -16,36 +16,38 @@ function AuthCallback() {
 
     async function handleAuthCallback() {
       try {
-        // Check for OAuth error in URL params
         const params = new URLSearchParams(window.location.search);
-        const errorParam = params.get("error");
-        const errorDescription = params.get("error_description");
+        const hashParams = new URLSearchParams(window.location.hash.slice(1));
+        const errorParam = params.get("error") || hashParams.get("error");
+        const errorDescription =
+          params.get("error_description") || hashParams.get("error_description");
         if (errorParam) {
           if (active) {
             toast.error(errorDescription || "Sign-in failed. Please try again.");
-            navigate({ to: "/auth" });
+            navigate({ to: "/auth", replace: true });
           }
           return;
         }
 
-        // Supabase restores session automatically after OAuth redirect
+        // getSession waits for Supabase's automatic URL detection and PKCE exchange.
+        // Exchanging the same one-time code here would race with that initialization.
         const { data, error } = await supabase.auth.getSession();
 
         if (error || !data?.session) {
           if (active) {
             toast.error("Sign-in failed. Please try again.");
-            navigate({ to: "/auth" });
+            navigate({ to: "/auth", replace: true });
           }
           return;
         }
 
         if (active) {
-          navigate({ to: "/dashboard" });
+          navigate({ to: "/dashboard", replace: true });
         }
       } catch {
         if (active) {
           toast.error("Sign-in failed. Please try again.");
-          navigate({ to: "/auth" });
+          navigate({ to: "/auth", replace: true });
         }
       }
     }
