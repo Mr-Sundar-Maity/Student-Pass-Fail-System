@@ -73,10 +73,31 @@ if /I not "%BRANCH%"=="main" (
     goto :failed
 )
 
+if "%SOURCE_ONLY%"=="0" goto :fetch_updates
+echo Preparing the temporary clone for Windows line endings...
+git config core.autocrlf false
+if errorlevel 1 goto :failed
+git reset --hard HEAD
+if errorlevel 1 goto :failed
+
+:fetch_updates
+
 echo [1/5] Checking GitHub for newer commits...
 git fetch origin main
 if errorlevel 1 goto :failed
 
+if "%SOURCE_ONLY%"=="0" goto :verify_ancestry
+git reset --hard origin/main
+if errorlevel 1 goto :failed
+for /f "delims=" %%E in ('git log -1 --format^=%%ae origin/main') do set "SAFE_EMAIL=%%E"
+if not defined SAFE_EMAIL (
+    echo ERROR: Could not read the GitHub noreply email from origin/main.
+    goto :failed
+)
+git config user.email "%SAFE_EMAIL%"
+if errorlevel 1 goto :failed
+
+:verify_ancestry
 git merge-base --is-ancestor origin/main HEAD
 if errorlevel 1 (
     echo ERROR: Local main is behind or has diverged from GitHub.
