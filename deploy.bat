@@ -8,6 +8,9 @@ set "EXPECTED_HTTPS=https://github.com/Mr-Sundar-Maity/Student-Pass-Fali-System.
 set "EXPECTED_HTTPS_SHORT=https://github.com/Mr-Sundar-Maity/Student-Pass-Fali-System"
 set "EXPECTED_SSH=git@github.com:Mr-Sundar-Maity/Student-Pass-Fali-System.git"
 set "EXPECTED_SSH_SHORT=git@github.com:Mr-Sundar-Maity/Student-Pass-Fali-System"
+set "SOURCE_DIR=%CD%"
+set "WORK_DIR=%CD%"
+set "SOURCE_ONLY=0"
 
 echo ==============================================
 echo       STUDENT PASS-FAIL SYSTEM DEPLOY
@@ -21,11 +24,31 @@ if errorlevel 1 (
 )
 
 git rev-parse --is-inside-work-tree >nul 2>nul
+if not errorlevel 1 goto :git_ready
+
+set "SOURCE_ONLY=1"
+set "WORK_DIR=%TEMP%\StudentPassFailSystemDeploy"
+echo No Git checkout detected in the project folder.
+echo A temporary Git clone will be used for the deploy.
+
+if exist "%WORK_DIR%" goto :existing_clone
+git clone --branch main --single-branch "%EXPECTED_HTTPS%" "%WORK_DIR%"
+if errorlevel 1 goto :failed
+goto :git_ready
+
+:existing_clone
+git -C "%WORK_DIR%" rev-parse --is-inside-work-tree >nul 2>nul
 if errorlevel 1 (
-    echo ERROR: This folder is not a Git checkout.
-    echo Open this file from the cloned project folder.
+    echo ERROR: The temporary deploy folder already exists but is not a Git checkout:
+    echo   %WORK_DIR%
+    echo Rename that folder and run deploy.bat again.
     goto :failed
 )
+
+:git_ready
+cd /d "%WORK_DIR%"
+git rev-parse --is-inside-work-tree >nul 2>nul
+if errorlevel 1 goto :failed
 
 set "ORIGIN="
 for /f "delims=" %%R in ('git remote get-url origin 2^>nul') do set "ORIGIN=%%R"
@@ -61,6 +84,13 @@ if errorlevel 1 (
     goto :failed
 )
 
+if "%SOURCE_ONLY%"=="0" goto :check_changes
+echo.
+echo Syncing project files to the temporary Git clone...
+robocopy "%SOURCE_DIR%" "%WORK_DIR%" /MIR /COPY:DAT /R:1 /W:1 /XD .git node_modules .output .tanstack .wrangler .vercel .firebase .nitro dist dist-ssr coverage .cache /XF .env .env.* .dev.vars AGENTS.md AGENTS.override.md
+if errorlevel 8 goto :failed
+
+:check_changes
 set "AHEAD=0"
 for /f "delims=" %%N in ('git rev-list --count origin/main..HEAD') do set "AHEAD=%%N"
 set "HAS_CHANGES="
@@ -74,6 +104,12 @@ goto :success
 :preflight
 echo.
 echo [2/5] Installing dependencies and checking the project...
+if "%SOURCE_ONLY%"=="1" (
+    cd /d "%SOURCE_DIR%"
+) else (
+    cd /d "%WORK_DIR%"
+)
+
 where bun >nul 2>nul
 if not errorlevel 1 goto :bun_checks
 
@@ -99,6 +135,7 @@ call bun run build
 if errorlevel 1 goto :failed
 
 :stage_changes
+cd /d "%WORK_DIR%"
 echo.
 echo [3/5] Staging project changes...
 git add -A
