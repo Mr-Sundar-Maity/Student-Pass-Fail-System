@@ -60,10 +60,11 @@ function AuthPage() {
     }
   }
 
-  async function oauth(provider: "google" | "lovable") {
-    const redirectTo = window.location.origin + "/auth/callback";
+  async function googleOAuth() {
+    const siteUrl = import.meta.env["VITE_SITE_URL"] || window.location.origin;
+    const redirectTo = new URL("/auth/callback", siteUrl).toString();
     const { error } = await supabase.auth.signInWithOAuth({
-      provider: provider === "lovable" ? "google" : provider,
+      provider: "google",
       options: {
         redirectTo,
       },
@@ -148,11 +149,8 @@ function AuthPage() {
             </Button>
           </form>
           <div className="mt-4 grid gap-2">
-            <Button variant="paper" onClick={() => oauth("google")}>
+            <Button variant="paper" onClick={googleOAuth}>
               Continue with Google
-            </Button>
-            <Button variant="paper" onClick={() => oauth("lovable")}>
-              Continue with Lovable
             </Button>
           </div>
           <button
