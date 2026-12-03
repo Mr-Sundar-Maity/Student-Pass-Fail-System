@@ -4,10 +4,10 @@ cd /d "%~dp0"
 title Student Pass-Fail System - Deploy to Vercel
 color 0A
 
-set "EXPECTED_HTTPS=https://github.com/Mr-Sundar-Maity/Student-Pass-Fali-System.git"
-set "EXPECTED_HTTPS_SHORT=https://github.com/Mr-Sundar-Maity/Student-Pass-Fali-System"
-set "EXPECTED_SSH=git@github.com:Mr-Sundar-Maity/Student-Pass-Fali-System.git"
-set "EXPECTED_SSH_SHORT=git@github.com:Mr-Sundar-Maity/Student-Pass-Fali-System"
+set "EXPECTED_HTTPS=https://github.com/Mr-Sundar-Maity/Student-Pass-Fail-System.git"
+set "EXPECTED_HTTPS_SHORT=https://github.com/Mr-Sundar-Maity/Student-Pass-Fail-System"
+set "EXPECTED_SSH=git@github.com:Mr-Sundar-Maity/Student-Pass-Fail-System.git"
+set "EXPECTED_SSH_SHORT=git@github.com:Mr-Sundar-Maity/Student-Pass-Fail-System"
 set "SOURCE_DIR=%CD%"
 set "WORK_DIR=%CD%"
 set "SOURCE_ONLY=0"
@@ -63,7 +63,7 @@ if /I "%ORIGIN%"=="%EXPECTED_SSH%" goto :remote_ok
 if /I "%ORIGIN%"=="%EXPECTED_SSH_SHORT%" goto :remote_ok
 echo ERROR: origin points to an unexpected repository:
 echo   %ORIGIN%
-echo Expected Mr-Sundar-Maity/Student-Pass-Fali-System.
+echo Expected Mr-Sundar-Maity/Student-Pass-Fail-System.
 goto :failed
 
 :remote_ok
